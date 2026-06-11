@@ -1,0 +1,73 @@
+data:
+  class_map:
+    drivable:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    non_drivable: []
+    uncertain: []
+  crop_size:
+  - 512
+  - 1024
+  input_size:
+  - 512
+  - 1024
+  train_img_dir: ./data/cityscapes/leftImg8bit/train
+  train_mask_dir: ./data/cityscapes/gtFine/train
+  val_img_dir: ./data/cityscapes/leftImg8bit/val
+  val_mask_dir: ./data/cityscapes/gtFine/val
+  workers: 4
+device:
+  amp: true
+  gpus:
+  - 0
+log:
+  log_interval: 20
+  name: segformer_b2_cityscapes
+  project: runs/segmentation
+  save_interval: 5
+loss:
+  aux_weight: 0.4
+  ignore_index: 255
+  seg_ce_weight: 1.0
+model:
+  encoder: mit_b2
+  in_channels: 3
+  num_classes: 3
+  pretrained_encoder: ./pretrained/mit_b2.pth
+  use_pidnet: true
+optimizer:
+  lr: 6.0e-05
+  name: AdamW
+  weight_decay: 0.0001
+pretrained:
+  mit_b2_url: https://github.com/NVlabs/SegFormer/releases/download/v1.0/mit_b2.pth
+scheduler:
+  name: polynomial
+  power: 0.9
+  warmup_epochs: 5
+train:
+  batch_size: 8
+  epochs: 100
+  lr: 6.0e-05
+  warmup_epochs: 5
+  weight_decay: 0.0001
+val:
+  interval: 5
+

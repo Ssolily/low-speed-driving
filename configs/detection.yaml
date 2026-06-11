@@ -1,0 +1,61 @@
+data:
+  degrees: 10.0
+  fliplr: 0.5
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  input_size:
+  - 640
+  - 640
+  scale: 0.5
+  shear: 2.0
+  train_ann: ./data/annotations/train.json
+  train_img_dir: ./data/images/train
+  translate: 0.2
+  val_ann: ./data/annotations/val.json
+  val_img_dir: ./data/images/val
+  workers: 4
+device:
+  amp: true
+  gpus:
+  - 0
+ema:
+  decay: 0.9999
+log:
+  log_interval: 10
+  name: yolov12_esrplus_n
+  project: runs/train
+  save_interval: 10
+loss:
+  box: 7.5
+  cls: 0.5
+  dfl: 1.5
+  reg_max: 16
+model:
+  backbone_size: n
+  nc: 10
+  use_dbb: true
+  use_ema: true
+  use_lska: true
+optimizer:
+  name: SGD
+pretrained:
+  backbone: null
+  freeze_backbone: false
+  full: null
+scheduler:
+  name: cosine
+  warmup_epochs: 3
+train:
+  batch_size: 32
+  epochs: 300
+  lr: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  warmup_epochs: 3
+  weight_decay: 0.0005
+val:
+  conf_threshold: 0.001
+  interval: 10
+  iou_threshold: 0.6
+  max_det: 300

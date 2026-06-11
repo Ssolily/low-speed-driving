@@ -1,0 +1,67 @@
+# CondLaneNet 车道线检测训练配置 (CULane 数据集)
+data:
+  # CULane 数据集路径
+  train_img_dir: ./data/culane/images/train
+  train_ann_dir: ./data/culane/annotations/train
+  val_img_dir: ./data/culane/images/val
+  val_ann_dir: ./data/culane/annotations/val
+  # 输入尺寸 (H, W) — CULane 原始 590×1640, 缩放至 320×800
+  input_size:
+  - 320
+  - 800
+  # 测试/评估时的输入尺寸
+  test_size:
+  - 320
+  - 800
+  workers: 4
+  # 数据增强
+  degrees: 10.0
+  translate: 0.2
+  scale: 0.4
+  shear: 2.0
+  fliplr: 0.5
+
+device:
+  amp: true
+  gpus:
+  - 0
+
+model:
+  in_channels: 3
+  base_channels: 32
+  embed_dim: 64
+  use_cond_conv: true
+
+loss:
+  cls_weight: 1.0          # 分类损失 (BCE)
+  reg_weight: 1.0          # 回归损失 (SmoothL1)
+  reg_max: 100             # 最大 x 坐标桶数 (对应 W_feat)
+  ignore_index: -1
+
+optimizer:
+  name: AdamW
+  lr: 0.0003
+  weight_decay: 0.0001
+
+scheduler:
+  name: cosine
+  warmup_epochs: 5
+
+train:
+  batch_size: 16
+  epochs: 50
+  lr: 0.0003
+  weight_decay: 0.0001
+
+val:
+  interval: 2
+
+log:
+  name: condlanet_culane
+  project: runs/lane
+  save_interval: 5
+  log_interval: 20
+
+pretrained:
+  backbone: null
+  full: null

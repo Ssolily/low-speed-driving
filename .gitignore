@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+
+# Environments
+.env
+.venv
+venv/
+mamba/
+
+# IDE
+.vscode/
+.idea/
+
+# PyTorch
+*.pth
+*.pt
+*.onnx
+*.weights
+
+# Data / Results
+test_images/
+test_results/
+pretrained/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# ByteTrack / third-party (referenced but not included)
+github_src/

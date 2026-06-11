@@ -1,0 +1,64 @@
+# LOT 占用网格网络训练配置 (伪标签)
+data:
+  # 伪标签数据目录 (由 generate_occupancy_pseudo_labels.py 生成)
+  train_dir: ./data/pseudo_labels/train
+  val_dir: ./data/pseudo_labels/val
+  # 伪标签文件: *.pt (包含 occ_3d, occ_2d, drivable)
+  # 图像: *.jpg (原始输入)
+  input_size:
+  - 640
+  - 640
+  workers: 2
+
+device:
+  amp: true
+  gpus:
+  - 0
+
+model:
+  # 共享 Backbone (frozen)
+  backbone_size: n
+  freeze_backbone: true
+  # BEV 变换 (30m×20m, 0.2m, 统一标准)
+  feat_channels: 64
+  num_depth_bins: 64
+  bev_h: 100
+  bev_w: 150
+  bev_res: 0.2
+  # 时序融合
+  temporal_history: 4
+  # 占用 Transformer
+  num_z: 8
+  num_sparse_blocks: 3
+  num_attn_heads: 4
+  # 输出
+  num_classes: 3  # drivable / non-drivable / uncertain
+
+loss:
+  occ_weight: 1.0       # 占用 BCE 损失权重
+  occ_3d_weight: 0.5    # 3D 占用辅助损失
+  drv_weight: 1.0       # 可行驶区域 CE 损失权重
+
+optimizer:
+  name: AdamW
+  lr: 0.0001
+  weight_decay: 0.0001
+
+scheduler:
+  name: cosine
+  warmup_epochs: 5
+
+train:
+  batch_size: 4
+  epochs: 100
+  lr: 0.0001
+  weight_decay: 0.0001
+
+val:
+  interval: 5
+
+log:
+  name: lot_occupancy
+  project: runs/occupancy
+  save_interval: 10
+  log_interval: 10
